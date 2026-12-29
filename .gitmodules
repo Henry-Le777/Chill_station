@@ -1,0 +1,3 @@
+[submodule "revise-app"]
+	path = revise-app
+	url = https://github.com/Henry-Le777/Memorization.git

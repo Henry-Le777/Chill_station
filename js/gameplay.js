@@ -38,9 +38,13 @@ const gameRegistry = {
         title: "Heat Transfer Lab",
         load: () => import("../game_js/heat-transfer/heat-transfer.js")
     },
-    "geometry-lab": {
+        "geometry-lab": {
         title: "Geometry Explorer",
         load: () => import("../game_js/geometry-lab/geometry-lab.js")
+    },
+    "volume-surface": {
+        title: "Volume & Surface Lab",
+        load: () => import("../game_js/volume-surface/volume-surface.js")
     },
     "turtle-maze": {
         title: "Turtle Maze Code",

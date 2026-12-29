@@ -25,11 +25,19 @@
             "category": "Physics",
             "enabled": true
         },
-        {
+                {
             "id": "geometry-lab",
             "name": "Geometry Explorer",
             "description": "Explore triangle theorems and build your own shapes.",
             "image": "assets/geometry-lab.svg",
+            "category": "Math",
+            "enabled": true
+        },
+        {
+            "id": "volume-surface",
+            "name": "Volume & Surface Lab",
+            "description": "Change the size of 3D shapes and see how volume and surface area change.",
+            "image": "assets/volume-surface.svg",
             "category": "Math",
             "enabled": true
         },

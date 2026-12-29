@@ -49,6 +49,399 @@
     font-weight: 700;
 }
 
+.ecosystem-save-status {
+    min-height: 18px;
+    color: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.ecosystem-save-status[data-status="saved"] {
+    color: #398657;
+}
+
+.ecosystem-save-status[data-status="saving"] {
+    color: var(--color-secondary);
+}
+
+.ecosystem-save-status[data-status="error"] {
+    color: #B64C36;
+}
+
+.ecosystem-save-status[data-status="local"] {
+    color: var(--color-text-muted);
+}
+
+.ecosystem-habitat {
+    --scene-ground: #739B5E;
+    position: relative;
+    isolation: isolate;
+    height: clamp(210px, 32vw, 290px);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: #BFE8F2;
+    box-shadow: var(--shadow-card);
+}
+
+.ecosystem-habitat[data-habitat="forest"] {
+    --scene-ground: #607D4E;
+    background: #D5EAF0;
+}
+
+.ecosystem-scene-sky {
+    position: absolute;
+    inset: 0 0 38%;
+    background: linear-gradient(180deg, #A9DDF0 0%, #E3F4D9 100%);
+    transition: filter 0.6s ease;
+}
+
+.ecosystem-habitat[data-time="night"] .ecosystem-scene-sky {
+    background: linear-gradient(180deg, #152A49 0%, #435875 100%);
+}
+
+.ecosystem-scene-sun {
+    position: absolute;
+    top: 13%;
+    right: 12%;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #FFE18A;
+    box-shadow: 0 0 34px rgba(255, 225, 138, 0.7);
+}
+
+.ecosystem-scene-moon,
+.ecosystem-scene-stars {
+    display: none;
+}
+
+.ecosystem-habitat[data-time="night"] .ecosystem-scene-sun {
+    display: none;
+}
+
+.ecosystem-habitat[data-time="night"] .ecosystem-scene-moon {
+    position: absolute;
+    top: 11%;
+    right: 13%;
+    display: block;
+    color: #F8F1C8;
+    font-size: 46px;
+    line-height: 1;
+    text-shadow: 0 0 24px rgba(248, 241, 200, 0.65);
+}
+
+.ecosystem-habitat[data-time="night"] .ecosystem-scene-stars {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 1px, transparent 1.5px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.6) 1px, transparent 1.5px);
+    background-position: 14% 30%, 48% 16%;
+    background-size: 90px 65px, 130px 95px;
+}
+
+.ecosystem-scene-hills {
+    position: absolute;
+    inset: 30% 0 20%;
+    border-radius: 50% 50% 0 0 / 38% 40% 0 0;
+    background: linear-gradient(145deg, #91BD79, #6D9D64);
+    transform: scaleX(1.2);
+    transition: background 0.5s ease;
+}
+
+.ecosystem-habitat[data-habitat="forest"] .ecosystem-scene-hills {
+    background: linear-gradient(145deg, #79996A, #4D7652);
+}
+
+.ecosystem-scene-ground {
+    position: absolute;
+    inset: 57% 0 0;
+    background: linear-gradient(180deg, var(--scene-ground), #566D47);
+    transition: background 0.5s ease;
+}
+
+.ecosystem-habitat[data-habitat="wetland"] .ecosystem-scene-ground {
+    inset-block-start: 63%;
+}
+
+.ecosystem-scene-water {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 0;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 18px, rgba(255, 255, 255, 0.12) 19px 21px),
+        linear-gradient(180deg, #55B8AE, #267C82);
+    opacity: 0.94;
+    transition: height 0.8s ease, opacity 0.5s ease;
+}
+
+.ecosystem-scene-background {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ecosystem-scene-background span {
+    position: absolute;
+    filter: drop-shadow(0 2px 2px rgba(22, 45, 23, 0.28));
+}
+
+.ecosystem-background-tree {
+    font-size: clamp(26px, 5vw, 46px);
+}
+
+.ecosystem-scene-background-forest .tree-1 {
+    left: 4%;
+    bottom: 16%;
+}
+
+.ecosystem-scene-background-forest .tree-2 {
+    left: 23%;
+    bottom: 31%;
+}
+
+.ecosystem-scene-background-forest .tree-3 {
+    left: 42%;
+    bottom: 21%;
+}
+
+.ecosystem-scene-background-forest .tree-4 {
+    left: 61%;
+    bottom: 34%;
+}
+
+.ecosystem-scene-background-forest .tree-5 {
+    left: 80%;
+    bottom: 18%;
+}
+
+.ecosystem-background-reed {
+    font-size: clamp(25px, 4.5vw, 38px);
+}
+
+.ecosystem-scene-background-wetland .reed-1 {
+    left: 6%;
+    bottom: 16%;
+}
+
+.ecosystem-scene-background-wetland .reed-2 {
+    left: 47%;
+    bottom: 26%;
+}
+
+.ecosystem-scene-background-wetland .reed-3 {
+    left: 81%;
+    bottom: 18%;
+}
+
+.ecosystem-background-lily {
+    font-size: clamp(19px, 3vw, 28px);
+}
+
+.ecosystem-scene-background-wetland .lily-1 {
+    left: 29%;
+    bottom: 22%;
+}
+
+.ecosystem-scene-background-wetland .lily-2 {
+    left: 66%;
+    bottom: 15%;
+}
+
+.ecosystem-habitat[data-time="night"] .ecosystem-scene-background {
+    filter: brightness(0.75);
+}
+
+.ecosystem-habitat[data-habitat="forest"] .ecosystem-scene-water {
+    left: 39%;
+    width: 28%;
+    border-radius: 50% 50% 0 0;
+    opacity: 0.78;
+}
+
+.ecosystem-scene-animals {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    pointer-events: none;
+}
+
+.ecosystem-animal {
+    position: absolute;
+    top: 59%;
+    z-index: 4;
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    line-height: 1;
+    font-size: clamp(21px, 3.2vw, 30px);
+    filter: drop-shadow(0 3px 2px rgba(25, 40, 31, 0.24));
+    animation: ecosystem-animal-wander 5s ease-in-out infinite alternate;
+    transition: left 0.8s ease, top 0.8s ease;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.ecosystem-scene-organism:focus-visible {
+    outline: 3px solid #FFE18A;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+.ecosystem-habitat[data-habitat="wetland"] .ecosystem-animal {
+    top: 60%;
+}
+
+.ecosystem-habitat[data-habitat="wetland"] .ecosystem-predator {
+    top: 45%;
+}
+
+.ecosystem-habitat[data-habitat="forest"] .ecosystem-predator {
+    top: 47%;
+}
+
+.ecosystem-habitat[data-time="night"] .ecosystem-scene-hills {
+    background: linear-gradient(145deg, #405C62, #263D48);
+}
+
+.ecosystem-habitat[data-time="night"] .ecosystem-scene-ground {
+    filter: brightness(0.65) saturate(0.8);
+}
+
+.ecosystem-carnivore-den {
+    position: absolute;
+    z-index: 4;
+    right: 6%;
+    bottom: 6%;
+    left: 6%;
+    height: 36%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    pointer-events: none;
+}
+
+.ecosystem-den-label {
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: rgba(36, 48, 39, 0.72);
+    color: #fff;
+    font-size: 11px;
+}
+
+.ecosystem-den-animals {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 3px;
+}
+
+.ecosystem-habitat .ecosystem-carnivore-den .ecosystem-resting-carnivore {
+    position: relative;
+    top: auto;
+    left: auto !important;
+    display: inline-block;
+    font-size: clamp(20px, 3vw, 28px);
+    animation: ecosystem-resting 2.5s ease-in-out infinite alternate;
+    pointer-events: auto;
+}
+
+.ecosystem-scene-inspector {
+    margin: -10px 0 0;
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+.ecosystem-habitat[data-action="wildlife-corridor"] .ecosystem-animal,
+.ecosystem-habitat[data-action="wildlife-rescue"] .ecosystem-animal {
+    animation-name: ecosystem-animal-arrive;
+}
+
+.ecosystem-scene-overlay {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 11px;
+    background: rgba(22, 45, 43, 0.72);
+    color: #fff;
+    backdrop-filter: blur(6px);
+}
+
+.ecosystem-scene-overlay strong {
+    font-size: 13px;
+}
+
+.ecosystem-scene-overlay span {
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 11px;
+}
+
+.ecosystem-ground-label {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    color: rgba(255, 255, 255, 0.84);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.ecosystem-habitat[data-event="wildfire"] .ecosystem-scene-sky,
+.ecosystem-habitat[data-event="cold-snap"] .ecosystem-scene-sky,
+.ecosystem-habitat[data-event="late-frost"] .ecosystem-scene-sky {
+    filter: saturate(0.62) brightness(0.9);
+}
+
+.ecosystem-habitat[data-event="wildfire"] .ecosystem-scene-ground,
+.ecosystem-habitat[data-event="wildfire"] .ecosystem-scene-hills {
+    filter: saturate(0.65) sepia(0.18);
+}
+
+.ecosystem-habitat[data-event="flash-flood"] .ecosystem-scene-water {
+    filter: brightness(1.15) saturate(0.8);
+}
+
+.ecosystem-habitat[data-event="polluted-runoff"] .ecosystem-scene-water,
+.ecosystem-habitat[data-event="algal-bloom"] .ecosystem-scene-water {
+    filter: hue-rotate(34deg) saturate(0.74);
+}
+
+.ecosystem-habitat[data-event="dry-spell"] .ecosystem-scene-ground {
+    filter: saturate(0.64) brightness(1.07);
+}
+
+@keyframes ecosystem-animal-wander {
+    from { transform: translateY(0); }
+    to { transform: translateY(-2px); }
+}
+
+@keyframes ecosystem-animal-arrive {
+    from { transform: translateX(-26px); opacity: 0.55; }
+    to { transform: translateX(5px); opacity: 1; }
+}
+
+@keyframes ecosystem-resting {
+    from { transform: translateY(1px) scale(0.96); }
+    to { transform: translateY(-1px) scale(1); }
+}
+
 .ecosystem-progress {
     height: 9px;
     overflow: hidden;
@@ -249,6 +642,60 @@
     outline-offset: 3px;
 }
 
+.ecosystem-action-button:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+.ecosystem-loop-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ecosystem-secondary {
+    padding: 11px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ecosystem-secondary:hover {
+    border-color: var(--color-secondary);
+    background: var(--color-secondary-hover);
+}
+
+.ecosystem-resume {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 18px auto;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-background);
+    text-align: left;
+}
+
+.ecosystem-account-choice .ecosystem-resume {
+    max-width: 620px;
+}
+
+.ecosystem-account-choice .ecosystem-hero-icon {
+    margin-bottom: 8px;
+}
+
+.ecosystem-resume .ecosystem-primary {
+    margin: 0;
+    white-space: nowrap;
+}
+
 .ecosystem-card {
     padding: clamp(20px, 4vw, 34px);
     border: 1px solid var(--color-border);
@@ -360,6 +807,11 @@
     .ecosystem-habitat-options {
         grid-template-columns: 1fr;
     }
+
+    .ecosystem-resume {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 }
 
 @media (max-width: 480px) {
@@ -378,5 +830,18 @@
 
     .ecosystem-stat-heading {
         font-size: 11px;
+    }
+
+    .ecosystem-loop-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ecosystem-loop-actions button {
+        width: 100%;
+    }
+
+    .ecosystem-secondary {
+        align-self: stretch;
     }
 }

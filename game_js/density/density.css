@@ -1,0 +1,451 @@
+
+/* =====================================
+   DENSITY SIMULATOR
+===================================== */
+
+.density-game {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    color: #3D3428;
+    user-select: none;
+}
+
+/* =====================================
+   1. DENSITY DASHBOARD
+===================================== */
+
+.density-dashboard {
+    background: #FFFFFF;
+    border: 1px solid #F5E6C8;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(255, 181, 46, 0.12);
+}
+
+.density-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.density-header h2 {
+    font-size: 20px;
+}
+
+.density-status {
+    background: #DCFCE7;
+    color: #15803D;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.density-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.density-stat {
+    background: #FFF8E8;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.density-stat span {
+    font-size: 12px;
+    color: #8C8172;
+}
+
+.density-stat strong {
+    font-size: 19px;
+    color: #D97706;
+}
+
+/* =====================================
+   2. GAME WORLD
+===================================== */
+
+.density-world {
+    width: 100%;
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+
+    background: #C7E9FA;
+
+    isolation: isolate;
+}
+
+/* SKY */
+
+.density-sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 55%;
+
+    background: linear-gradient(
+        to bottom,
+        #B9E3F5,
+        #E0F5FF
+    );
+
+    z-index: 0;
+}
+
+.density-instruction {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+
+    text-align: center;
+    font-weight: 700;
+    color: #49738A;
+
+    pointer-events: none;
+}
+
+/* WATER */
+
+.density-water {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 45%;
+
+    background: linear-gradient(
+        to bottom,
+        #48B5E5,
+        #1678B7
+    );
+
+    z-index: 1;
+}
+
+/* =====================================
+   3. SHIP
+===================================== */
+.density-ship {
+    position: absolute;
+    left: 50%;
+    top: calc(55% - 52px);
+    transform: translateX(-50%);
+
+    width: min(65%, 500px);
+    height: 150px;
+
+    z-index: 3;
+    transition: transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
+    transform-origin: center center;
+}
+
+.density-ship.is-sinking {
+    animation: ship-sink 1.25s cubic-bezier(0.55, 0, 0.8, 0.35) forwards;
+}
+
+@keyframes ship-sink {
+    0% {
+        transform: translateX(-50%) translateY(var(--sink-start, 0px)) rotate(0);
+    }
+    35% {
+        transform: translateX(-50%) translateY(calc(var(--sink-start, 0px) + 5px)) rotate(-2deg);
+    }
+    100% {
+        transform: translateX(-50%) translateY(var(--sink-end, 72px)) rotate(3deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .density-ship {
+        transition-duration: 0.01ms;
+    }
+
+    .density-ship.is-sinking {
+        animation-duration: 0.01ms;
+    }
+}
+
+.ship-deck {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 52px;
+
+    background: #B9824A;
+    border: 3px solid #82552F;
+    border-radius: 8px 8px 2px 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+
+    z-index: 3;
+}
+
+.ship-hull {
+    position: absolute;
+    top: 49px;
+    left: 0;
+
+    width: 100%;
+    height: 100px;
+
+    background: linear-gradient(
+        to bottom,
+        #A56B3C,
+        #704326
+    );
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        85% 85%,
+        75% 100%,
+        25% 100%,
+        15% 85%
+    );
+
+    z-index: 3;
+}
+
+/* Entire hull is the barrel drop zone */
+
+.ship-cargo-area {
+    position: absolute;
+
+    left: 0;
+    top: 49px;
+
+    width: 100%;
+    height: 100px;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+.ship-cargo-area .cargo-barrel {
+    position: absolute;
+    pointer-events: auto;
+}
+/* =====================================
+   5. BARRELS
+===================================== */
+
+.cargo-barrel {
+    width: 38px;
+    height: 46px;
+
+    box-sizing: border-box;
+
+    border-radius: 8px 8px 6px 6px;
+
+    background: linear-gradient(
+        to right,
+        #9A592A,
+        #D69A51,
+        #A96530
+    );
+
+    border: 2px solid #77431F;
+
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1px;
+
+    color: white;
+
+    cursor: grab;
+    touch-action: none;
+
+    position: relative;
+    flex-shrink: 0;
+
+    z-index: 6;
+
+    transition: box-shadow 0.15s ease;
+}
+
+.cargo-barrel:hover {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cargo-barrel:active {
+    cursor: grabbing;
+}
+
+.barrel-icon {
+    font-size: 19px;
+    line-height: 19px;
+}
+
+.barrel-weight {
+    font-size: 9px;
+    font-weight: 800;
+}
+
+/* Original barrel while dragging */
+
+.barrel-dragging {
+    opacity: 0.25;
+}
+
+/* Dragging ghost */
+
+.dragging-ghost {
+    position: fixed !important;
+
+    z-index: 99999 !important;
+
+    pointer-events: none !important;
+
+    opacity: 0.95;
+
+    cursor: grabbing;
+
+    transform: scale(1.08);
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* =====================================
+   6. BARREL SPAWN AREA
+===================================== */
+
+.barrel-spawn-area {
+    position: absolute;
+
+    left: 15px;
+    bottom: 12px;
+
+    z-index: 10;
+
+    min-width: 100px;
+    min-height: 75px;
+
+    max-width: 45%;
+
+    padding: 10px;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    align-items: flex-start;
+
+    gap: 8px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border: 2px dashed #D69A51;
+    border-radius: 12px;
+}
+
+.spawn-label {
+    width: 100%;
+
+    font-size: 10px;
+    font-weight: 800;
+
+    color: #8B5A19;
+
+    pointer-events: none;
+}
+
+.barrel-spawn-area .cargo-barrel {
+    position: relative;
+}
+
+/* =====================================
+   7. CARGO CONTROLS
+===================================== */
+
+.density-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ADD BARREL BUTTON */
+
+#add-barrel-btn {
+    background: #FFB52E;
+    color: #3D3428;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 11px 18px;
+
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#add-barrel-btn:hover {
+    background: #F09C12;
+}
+
+/* RESET BUTTON */
+
+.reset-game-btn {
+    margin-top: 0;
+
+    background: #FFF0D9;
+    color: #8B5A19;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 10px 16px;
+
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.reset-game-btn:hover {
+    background: #FFE4B8;
+}
+
+/* =====================================
+   8. RESPONSIVE
+===================================== */
+
+@media (max-width: 700px) {
+
+    .density-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .density-world {
+        height: 320px;
+    }
+
+    .density-ship {
+        width: 85%;
+    }
+
+}

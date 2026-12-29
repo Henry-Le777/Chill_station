@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Chill Station | Home</title>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header class="header">
+
+        <div class="logo">
+            <h2>Chill Station</h2>
+        </div>
+
+        
+        <div class="header-actions">
+            <div class="streak-indicator" aria-label="Daily activity streak">
+                <span aria-hidden="true">🔥</span>
+                <span><strong id="streak-count">0</strong> day streak</span>
+            </div>
+
+            <button id="auth-btn">Log in</button>
+
+            <div id="user-profile" class="user-profile" hidden>
+
+                <button id="avatar-btn" class="avatar-btn" aria-label="Open profile">
+                    <img id="user-avatar" src="./assets/default-avatar.svg" alt="User avatar">
+                </button>
+
+                <div id="user-menu" class="user-menu" hidden>
+
+                    <img id="menu-avatar" src="./assets/default-avatar.svg" alt="User avatar">
+
+                    <h3 id="user-name"></h3>
+                    <p id="user-email"></p>
+
+                    <h4 class="settings-heading">Settings</h4>
+                    <label class="theme-setting" for="dark-mode-toggle">
+                        <span>Dark mode</span>
+                        <input id="dark-mode-toggle" type="checkbox">
+                    </label>
+
+                    <button id="logout-btn">Log out</button>
+
+                </div>
+            </div>
+
+        </div>
+
+
+    </header>
+
+    <section class="mode-selector" aria-label="Choose a mode">
+        <div class="mode-switch" role="group" aria-label="Homepage mode">
+            <button id="game-mode-btn" type="button" aria-pressed="true">Game mode</button>
+            <button id="learn-mode-btn" type="button" aria-pressed="false">Learn mode</button>
+            <button id="revise-mode-btn" type="button" aria-pressed="false">Revise</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="home-container">
+
+        <section class="game-grid" id="game-grid">
+            <!-- Games will be rendered dynamically by main.js -->
+        </section>
+
+        <div class="learn-content" id="learn-content" hidden>
+            <div class="learning-groups" id="learning-groups"></div>
+        </div>
+
+        <section class="revise-content" id="revise-content" aria-labelledby="revise-title" hidden>
+            <div class="revise-header">
+                <div>
+                    <p class="revise-eyebrow">YOUR STUDY SPACE</p>
+                    <h2 id="revise-title">Revise</h2>
+                    <p>Open your Memorization workspace to access saved flashcard sets and study modes.</p>
+                </div>
+                <a class="revise-launch-button" href="./revise-app/index.html">
+                    Open flashcards <span>Folders and study modes</span>
+                </a>
+            </div>
+
+            <div class="revise-folder-heading">
+                <h3>Your flashcard folders</h3>
+                <span>Sign in to your Memorization account to access your saved sets.</span>
+            </div>
+
+            <div class="revise-folder-grid">
+                <a class="revise-folder-card" href="./revise-app/index.html">
+                    <span class="revise-folder-icon" aria-hidden="true">📚</span>
+                    <span class="revise-folder-card-content">
+                        <strong>Open your study library</strong>
+                        <span>Manage sets and revise with flashcards, multiple choice, typing, true/false, or mixed practice.</span>
+                    </span>
+                    <span class="revise-folder-card-action">Open workspace →</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+    <script type="module" src="./js/main.js"></script>
+
+</body>
+</html>

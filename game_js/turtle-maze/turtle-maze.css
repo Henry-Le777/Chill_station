@@ -1,0 +1,700 @@
+.turtle-game {
+    width: min(100%, 1180px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #23334d;
+}
+
+.turtle-intro,
+.turtle-game-toolbar,
+.maze-card-header,
+.code-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.turtle-eyebrow,
+.maze-level-label,
+.code-kicker {
+    color: #73829a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.turtle-intro h2 {
+    margin-top: 5px;
+    font-size: 25px;
+}
+
+.turtle-intro p {
+    margin-top: 6px;
+    color: #758198;
+    font-size: 13px;
+}
+
+.turtle-game-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #e8fbf4;
+    color: #16825d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
+.turtle-game-badge span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #25ba85;
+    box-shadow: 0 0 0 4px rgba(37, 186, 133, .14);
+}
+
+.turtle-game-toolbar {
+    justify-content: flex-end;
+}
+
+.maze-size-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #62738a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.maze-size-control select {
+    padding: 9px 10px;
+    border: 1px solid #dce5ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #34445d;
+    font: inherit;
+}
+
+.new-maze-button,
+.run-code-button,
+.load-algorithm-button,
+.save-code-button,
+.download-code-button,
+.reset-turtle-button,
+.clear-code-button {
+    padding: 10px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: background-color .18s ease, transform .18s ease;
+}
+
+.new-maze-button {
+    background: #eaf0ff;
+    color: #4c5dc0;
+}
+
+.new-maze-button:hover {
+    background: #dce5ff;
+}
+
+.turtle-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, .92fr);
+    gap: 16px;
+    align-items: stretch;
+}
+
+.maze-card,
+.code-card {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #e5ebf2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(38, 62, 93, .08);
+}
+
+.maze-card-header h3,
+.code-card-header h3 {
+    margin-top: 5px;
+    font-size: 17px;
+}
+
+.maze-size-badge,
+.block-count {
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: #f1f5fa;
+    color: #62738a;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.code-readouts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.loop-limit-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: #fff5df;
+    color: #81612a;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.loop-limit-control input {
+    margin: 0;
+    accent-color: #bd7c27;
+}
+
+.variable-readout {
+    padding: 7px 9px;
+    border-radius: 9px;
+    background: #e5f8f5;
+    color: #26766e;
+    font-family: "Courier New", monospace;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.maze-sensor {
+    width: fit-content;
+    margin-top: 12px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: #e6f7ef;
+    color: #287755;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.maze-sensor[data-state="wall"] {
+    background: #fff0e9;
+    color: #b44d32;
+}
+
+.maze-board {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 13px;
+    border-radius: 12px;
+    touch-action: manipulation;
+}
+
+.maze-walls {
+    fill: none;
+    stroke: #263d59;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.maze-border {
+    fill: none;
+    stroke: #263d59;
+    stroke-width: 6;
+}
+
+.maze-exit-marker {
+    fill: #ffc95f;
+    stroke: #e8a834;
+    stroke-width: 3;
+}
+
+.maze-exit-star {
+    fill: #855e16;
+    font: 800 16px Arial, sans-serif;
+}
+
+.turtle-shell {
+    fill: #38bd88;
+    stroke: #e1fff0;
+    stroke-width: 2.5;
+}
+
+.turtle-shell-inner {
+    fill: #228c69;
+    stroke: #91eac0;
+    stroke-width: 1.5;
+}
+
+.turtle-head,
+.turtle-foot {
+    fill: #78e2b1;
+    stroke: #278f6b;
+    stroke-width: 1.5;
+}
+
+.turtle-nose {
+    fill: #fff;
+}
+
+.maze-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    color: #718198;
+    font-size: 10px;
+}
+
+.maze-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.maze-legend i {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.legend-turtle {
+    background: #38bd88;
+}
+
+.legend-exit {
+    background: #ffc95f;
+}
+
+.maze-status {
+    min-height: 34px;
+    margin-top: 12px;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #f2f6fa;
+    color: #66768c;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.maze-status[data-result="success"] {
+    background: #e7f8ef;
+    color: #17784d;
+}
+
+.maze-status[data-result="error"] {
+    background: #fff0e9;
+    color: #b44d32;
+}
+
+.block-palette {
+    margin-top: 15px;
+}
+
+.block-palette > p {
+    margin-bottom: 8px;
+    color: #8794a6;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.palette-blocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.palette-block {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 11px;
+    border: 0;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: grab;
+    touch-action: manipulation;
+}
+
+.palette-block:active {
+    cursor: grabbing;
+}
+
+.palette-block:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.block-forward {
+    background: #369dce;
+}
+
+.block-left {
+    background: #8766d9;
+}
+
+.block-right {
+    background: #e28a40;
+}
+
+.block-repeat {
+    background: #bd7c27;
+}
+
+.block-loop-end {
+    background: #9d732f;
+}
+
+.block-while {
+    background: #a15fc4;
+}
+
+.block-while-end {
+    background: #80519c;
+}
+
+.block-if {
+    background: #d26791;
+}
+
+.block-else {
+    background: #bd527e;
+}
+
+.block-if-end {
+    background: #944365;
+}
+
+.block-variable {
+    background: #238b82;
+}
+
+.block-sensor {
+    background: #cc5c68;
+}
+
+.block-symbol {
+    font-size: 17px;
+    line-height: 1;
+}
+
+.program-list {
+    min-height: 220px;
+    max-height: 360px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 13px;
+    padding: 10px;
+    border: 2px dashed #dce5ef;
+    border-radius: 12px;
+    background: #f8fafd;
+    list-style: none;
+    transition: border-color .15s ease, background-color .15s ease;
+}
+
+.program-list.is-drop-target {
+    border-color: #6f75df;
+    background: #f2f2ff;
+}
+
+.program-empty {
+    min-height: 190px;
+    display: grid;
+    place-items: center;
+    color: #9aa6b5;
+    font-size: 12px;
+    text-align: center;
+}
+
+.program-block {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-left: var(--block-indent, 0px);
+    padding: 7px 8px;
+    border-radius: 9px;
+    color: #fff;
+    cursor: grab;
+    user-select: none;
+}
+
+.program-block:active {
+    cursor: grabbing;
+}
+
+.program-block.block-forward {
+    background: #369dce;
+}
+
+.program-block.block-left {
+    background: #8766d9;
+}
+
+.program-block.block-right {
+    background: #e28a40;
+}
+
+.program-block.block-repeat {
+    background: #bd7c27;
+}
+
+.program-block.block-loop-end {
+    background: #9d732f;
+}
+
+.program-block.block-while {
+    background: #a15fc4;
+}
+
+.program-block.block-while-end {
+    background: #80519c;
+}
+
+.program-block.block-if {
+    background: #d26791;
+}
+
+.program-block.block-else {
+    background: #bd527e;
+}
+
+.program-block.block-if-end {
+    background: #944365;
+}
+
+.program-block.block-variable {
+    background: #238b82;
+}
+
+.program-block.block-sensor {
+    background: #cc5c68;
+}
+
+.program-block-symbol {
+    width: 24px;
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.program-block-title {
+    flex: 1 1 85px;
+    min-width: 70px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.block-setting {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.block-setting select {
+    max-width: 115px;
+    padding: 4px;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, .94);
+    color: #34536b;
+    font: inherit;
+}
+
+.program-block-actions {
+    display: flex;
+    gap: 3px;
+    margin-left: auto;
+}
+
+.program-block-actions button {
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: 0;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .22);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.program-block-actions button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, .38);
+}
+
+.program-block-actions button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.code-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.run-code-button {
+    background: #248d65;
+    color: #fff;
+}
+
+.run-code-button:hover:not(:disabled) {
+    background: #197653;
+}
+
+.load-algorithm-button {
+    background: #eee9ff;
+    color: #6652b5;
+}
+
+.load-algorithm-button:hover:not(:disabled) {
+    background: #e0d9ff;
+}
+
+.save-code-button {
+    background: #eaf0ff;
+    color: #4c5dc0;
+}
+
+.save-code-button:hover:not(:disabled) {
+    background: #dce5ff;
+}
+
+.download-code-button {
+    background: #e5f8f5;
+    color: #26766e;
+}
+
+.download-code-button:hover:not(:disabled) {
+    background: #d3efea;
+}
+
+.run-code-button[data-running="true"] {
+    background: #bd4d59;
+}
+
+.run-code-button[data-running="true"]:hover:not(:disabled) {
+    background: #a83d49;
+}
+
+.reset-turtle-button,
+.clear-code-button {
+    background: #edf1f6;
+    color: #53657d;
+}
+
+.reset-turtle-button:hover:not(:disabled),
+.clear-code-button:hover:not(:disabled) {
+    background: #e1e7ef;
+}
+
+.code-actions button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.code-hint {
+    margin-top: 9px;
+    color: #8390a2;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.turtle-game button:focus-visible,
+.turtle-game select:focus-visible,
+.turtle-game input:focus-visible {
+    outline: 3px solid #41bfd0;
+    outline-offset: 3px;
+}
+
+.turtle-game button:active {
+    transform: scale(.98);
+}
+
+@media (max-width: 850px) {
+    .turtle-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .turtle-game {
+        gap: 14px;
+    }
+
+    .turtle-intro h2 {
+        font-size: 21px;
+    }
+
+    .turtle-game-toolbar {
+        justify-content: space-between;
+    }
+
+    .maze-size-control {
+        gap: 5px;
+        font-size: 10px;
+    }
+
+    .maze-size-control select {
+        padding: 8px 5px;
+        font-size: 10px;
+    }
+
+    .new-maze-button {
+        padding: 9px 8px;
+        font-size: 10px;
+    }
+
+    .maze-card,
+    .code-card {
+        padding: 12px;
+    }
+
+    .palette-block {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .program-list {
+        min-height: 190px;
+    }
+
+    .program-block {
+        gap: 5px;
+        padding: 6px 5px;
+        flex-wrap: wrap;
+    }
+
+    .program-block-title {
+        font-size: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .new-maze-button,
+    .run-code-button,
+    .reset-turtle-button,
+    .clear-code-button,
+    .program-list {
+        transition: none;
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "groups": [
+        {
+            "name": "Grade 9",
+            "subjects": [
+                { "id": "esl", "name": "ESL" },
+                { "id": "math", "name": "Math" },
+                { "id": "science", "name": "Science" },
+                { "id": "ict", "name": "ICT" }
+            ]
+        },
+        {
+            "name": "CS",
+            "subjects": [
+                { "id": "machine-learning", "name": "Machine learning" },
+                { "id": "python-basic", "name": "Python (Basic)" },
+                { "id": "python-advanced", "name": "Python (Advanced)" },
+                { "id": "oop", "name": "OOP" }
+            ]
+        }
+    ]
+}

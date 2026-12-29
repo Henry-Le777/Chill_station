@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b8e5f6"/>
+      <stop offset="1" stop-color="#effaff"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#4eb8e2"/>
+      <stop offset="1" stop-color="#176ea9"/>
+    </linearGradient>
+    <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#a97042"/>
+      <stop offset="1" stop-color="#684126"/>
+    </linearGradient>
+    <linearGradient id="barrel" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#985222"/>
+      <stop offset=".5" stop-color="#d8994e"/>
+      <stop offset="1" stop-color="#985222"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#sky)"/>
+  <path d="M0 210c65-16 104 16 166 0s104 16 166 0 104 16 166 0 104 16 142 0v150H0z" fill="url(#water)"/>
+  <path d="M70 230h500l-62 83H135z" fill="url(#hull)"/>
+  <path d="M82 221h476v24H82z" rx="6" fill="#bd8752"/>
+  <path d="M116 213h76v-50h-76zM248 213h76v-65h-76zM380 213h76v-50h-76z" fill="url(#barrel)" stroke="#78431e" stroke-width="5"/>
+  <g stroke="#e9bd7c" stroke-width="5" opacity=".85">
+    <path d="M118 177h72M118 196h72M250 172h72M250 192h72M382 177h72M382 196h72"/>
+  </g>
+  <g fill="none" stroke="#b8efff" stroke-linecap="round" stroke-width="5" opacity=".75">
+    <path d="M40 329c30-13 59-13 90 0m43 0c30-13 59-13 90 0m43 0c30-13 59-13 90 0m43 0c30-13 59-13 90 0"/>
+    <path d="M72 345c22-9 44-9 66 0m94 0c22-9 44-9 66 0m94 0c22-9 44-9 66 0"/>
+  </g>
+  <circle cx="510" cy="76" r="28" fill="#ffd67c"/>
+  <path d="M475 76h-14m98 0h-14M510 40V26m0 100v-14m-25-61-10-10m70 70-10-10m0-50 10-10m-70 70 10-10" stroke="#ffd67c" stroke-linecap="round" stroke-width="5"/>
+</svg>

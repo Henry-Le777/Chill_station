@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Ecosystem Keeper</title>
+  <desc id="desc">A balanced wetland with plants, water, a frog, and a heron.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#BFE8F2"/>
+      <stop offset="1" stop-color="#EAF7D2"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#55B8AE"/>
+      <stop offset="1" stop-color="#267C82"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" rx="28" fill="url(#sky)"/>
+  <circle cx="520" cy="76" r="38" fill="#FFD76A"/>
+  <path d="M0 210c84-34 144 9 232-8 90-18 136 5 208-8 79-14 139 9 200-13v179H0Z" fill="#7DAF70"/>
+  <path d="M0 254c83-24 137 7 229-4 100-12 176 10 250-3 61-11 111 0 161-13v126H0Z" fill="url(#water)"/>
+  <path d="M85 250V146m0 104c-28-24-36-48-30-70 22 10 34 30 30 70Zm0-43c24-28 31-51 24-72-21 12-31 36-24 72Z" fill="#478B58" stroke="#347349" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M145 253V173m0 80c-20-17-27-34-23-50 16 8 25 22 23 50Zm0-33c19-22 24-39 18-56-16 9-23 27-18 56Z" fill="#639B55" stroke="#477F47" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M431 155c28-30 76-30 106-2l-17 15h-73Z" fill="#F4F0D9" stroke="#839A8C" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M482 165c-8 23-9 44-2 62m-2-4-18 8m18-8 13 8" fill="none" stroke="#E88752" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m529 158 34 8-31 10" fill="#E88752"/>
+  <circle cx="510" cy="152" r="4" fill="#344A4A"/>
+  <ellipse cx="309" cy="255" rx="44" ry="24" fill="#7FC866" stroke="#437D48" stroke-width="5"/>
+  <circle cx="283" cy="233" r="13" fill="#8ED978" stroke="#437D48" stroke-width="4"/>
+  <circle cx="333" cy="233" r="13" fill="#8ED978" stroke="#437D48" stroke-width="4"/>
+  <circle cx="283" cy="232" r="4" fill="#263D32"/>
+  <circle cx="333" cy="232" r="4" fill="#263D32"/>
+  <path d="M284 270 264 282m51-12 21 12" stroke="#437D48" stroke-width="7" stroke-linecap="round"/>
+  <path d="M373 282c25-13 42-14 61-8m-38 21c20-9 38-8 57 0" fill="none" stroke="#A5E6D5" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+</svg>

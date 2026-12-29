@@ -1,0 +1,888 @@
+
+/* ========================================
+   SCIENCE-SSP — GLOBAL THEME
+======================================== */
+:root {
+    /* Main color palette */
+    --color-background: #FFFDF5;
+    --color-primary: #FFB52E;
+    --color-secondary: #FF8A3D;
+
+    /* Supporting colors */
+    --color-surface: #FFFFFF;
+    --color-text: #3D3428;
+    --color-text-muted: #8C8172;
+    --color-border: #F5E6C8;
+
+    /* Interaction colors */
+    --color-primary-hover: #F09C12;
+    --color-secondary-hover: #FFF0D9;
+
+    /* Effects */
+    --shadow-card: 0 4px 16px rgba(255, 181, 46, 0.12);
+    --shadow-hover: 0 10px 28px rgba(255, 138, 61, 0.20);
+
+    /* Layout */
+    --header-height: 76px;
+    --page-padding: 40px;
+    --card-radius: 16px;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #17191D;
+    --color-primary: #FFC75E;
+    --color-secondary: #FF9A63;
+    --color-surface: #24272D;
+    --color-text: #F5EFE6;
+    --color-text-muted: #B8B0A5;
+    --color-border: #41454D;
+    --color-primary-hover: #E9A924;
+    --color-secondary-hover: #3B302A;
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.24);
+    --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.38);
+}
+
+
+/* ========================================
+   RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    overflow-x: hidden;
+}
+
+
+/* ========================================
+   HEADER — SHARED
+======================================== */
+
+.header {
+    width: 100%;
+    min-height: var(--header-height);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 var(--page-padding);
+
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+
+    position: relative;
+    z-index: 100;
+}
+
+.logo h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: -0.5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.streak-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 12px;
+    color: var(--color-text);
+    background: var(--color-secondary-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.streak-indicator strong {
+    color: var(--color-secondary);
+}
+
+
+/* ========================================
+   BUTTONS — SHARED
+======================================== */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    outline: none;
+}
+
+#auth-btn,
+#home-btn {
+    padding: 11px 22px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    border-radius: 10px;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#auth-btn {
+    color: #FFFFFF;
+    background-color: var(--color-primary);
+    box-shadow: 0 3px 8px rgba(74, 144, 226, 0.2);
+}
+
+#auth-btn:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: 0 5px 12px rgba(74, 144, 226, 0.25);
+    transform: translateY(-2px);
+}
+
+#home-btn {
+    color: var(--color-primary);
+    background-color: var(--color-secondary-hover);
+    text-decoration: none;
+}
+
+#home-btn:hover {
+    background-color: var(--color-secondary);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+
+/* ========================================
+   HOME PAGE
+======================================== */
+
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    padding: 18px var(--page-padding) 0;
+}
+
+.mode-switch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    background-color: var(--color-secondary-hover);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+}
+
+.mode-switch button {
+    padding: 10px 18px;
+    border-radius: 9px;
+    color: var(--color-text-muted);
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-switch button[aria-pressed="true"] {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+}
+
+.mode-switch button:hover {
+    color: var(--color-text);
+}
+
+.home-container {
+    width: 100%;
+    min-height: calc(100vh - var(--header-height));
+
+    padding: var(--page-padding);
+}
+
+.game-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(220px, 1fr));
+
+    gap: 24px;
+
+    align-items: stretch;
+}
+
+.learn-content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.revise-content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.revise-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 28px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-card);
+}
+
+.revise-header h2 {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.revise-header > div > p:last-child {
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.revise-eyebrow {
+    margin-bottom: 8px;
+    color: var(--color-secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+}
+
+.revise-launch-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: #3D3428;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.revise-launch-button span {
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.revise-launch-button:hover {
+    background: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+
+.revise-folder-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.revise-folder-heading h3 {
+    font-size: 20px;
+}
+
+.revise-folder-heading > span {
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.revise-folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.revise-folder-card {
+    min-height: 180px;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.revise-folder-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-secondary);
+    box-shadow: var(--shadow-hover);
+}
+
+.revise-folder-icon {
+    display: grid;
+    width: 64px;
+    height: 64px;
+    place-items: center;
+    border-radius: 18px;
+    background: var(--color-secondary-hover);
+    font-size: 32px;
+}
+
+.revise-folder-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.revise-folder-card-content strong {
+    font-size: 18px;
+}
+
+.revise-folder-card-content > span {
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.revise-folder-card-action {
+    color: var(--color-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.learning-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.learning-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.learning-group > h2 {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.folder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.learning-folder {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.learning-folder:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-secondary);
+}
+
+.folder-icon {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.learning-folder h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   GAME CARD
+======================================== */
+
+.game-card {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+
+    box-shadow: var(--shadow-card);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadow-hover);
+
+    border-color: var(--color-secondary);
+}
+
+.game-card img {
+    display: block;
+
+    width: 100%;
+    height: 160px;
+
+    object-fit: cover;
+
+    background-color: var(--color-secondary-hover);
+}
+
+.game-card h3 {
+    padding: 18px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    color: var(--color-text);
+}
+
+
+/* ========================================
+   GAMEPLAY PAGE
+======================================== */
+
+.gameplay-container {
+    width: 100%;
+    min-height: calc(100vh - var(--header-height));
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px var(--page-padding) 40px;
+
+    gap: 20px;
+}
+
+
+/* ========================================
+   GAME INFORMATION
+======================================== */
+
+.game-info {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 20px 24px;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+
+    box-shadow: var(--shadow-card);
+}
+
+.game-info h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-text);
+}
+
+
+/* ========================================
+   GAME WRAPPER
+======================================== */
+
+.game-wrapper {
+    flex: 1;
+
+    width: 100%;
+    min-height: 500px;
+
+    display: flex;
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+
+    box-shadow: var(--shadow-card);
+
+    overflow: hidden;
+}
+
+#game-container {
+    flex: 1;
+
+    width: 100%;
+    min-height: 500px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: var(--color-surface);
+}
+
+#game-container p {
+    color: var(--color-text-muted);
+    font-size: 16px;
+}
+
+
+/* ========================================
+   GENERAL STATES
+======================================== */
+
+button:focus-visible,
+.game-card:focus-visible,
+.learning-folder:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 3px;
+}
+
+.subject-page {
+    width: 100%;
+    min-height: calc(100vh - var(--header-height));
+    padding: var(--page-padding);
+}
+
+.subject-page h1 {
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.subject-content {
+    min-height: 220px;
+    padding: 24px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--shadow-card);
+}
+
+.subject-content p {
+    color: var(--color-text-muted);
+}
+
+::selection {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+
+/* ========================================
+   USER PROFILE
+======================================== */
+
+.user-profile {
+    position: relative;
+}
+
+.avatar-btn {
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border-radius: 50%;
+    overflow: hidden;
+
+    background: var(--color-secondary-hover);
+    border: 2px solid var(--color-primary);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.2s ease;
+}
+
+.avatar-btn:hover {
+    transform: scale(1.08);
+}
+
+.avatar-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-menu {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 250px;
+    padding: 20px;
+
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow-hover);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    z-index: 200;
+}
+
+.user-menu > img {
+    width: 64px;
+    height: 64px;
+
+    border-radius: 50%;
+    object-fit: cover;
+
+    border: 3px solid var(--color-primary);
+}
+
+.user-menu h3 {
+    font-size: 16px;
+    color: var(--color-text);
+    text-align: center;
+}
+
+.settings-heading {
+    align-self: flex-start;
+    width: 100%;
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.theme-setting {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--color-text);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.theme-setting input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.user-menu p {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+#logout-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px;
+
+    border-radius: 8px;
+
+    color: white;
+    background: var(--color-secondary);
+
+    font-weight: 700;
+}
+
+#logout-btn:hover {
+    background: #F0782E;
+}
+
+/* Respect the HTML hidden attribute */
+[hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   RESPONSIVE — TABLET
+======================================== */
+
+@media (max-width: 900px) {
+    :root {
+        --page-padding: 24px;
+    }
+
+    .game-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(190px, 1fr));
+
+        gap: 18px;
+    }
+
+    .game-card img {
+        height: 145px;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE — MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+    :root {
+        --header-height: 65px;
+        --page-padding: 16px;
+    }
+
+    .logo h2 {
+        font-size: 21px;
+    }
+
+    #auth-btn,
+    #home-btn {
+        padding: 9px 14px;
+        font-size: 13px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .revise-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .revise-folder-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .revise-folder-card {
+        grid-template-columns: auto minmax(0, 1fr);
+        padding: 18px;
+    }
+
+    .revise-folder-card-action {
+        grid-column: 2;
+    }
+
+    .streak-indicator {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .home-container {
+        padding-top: 24px;
+    }
+
+    .game-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+
+    .game-card {
+        border-radius: 12px;
+    }
+
+    .game-card img {
+        height: 115px;
+    }
+
+    .game-card h3 {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .gameplay-container {
+        padding-top: 16px;
+        gap: 14px;
+    }
+
+    .game-info {
+        padding: 16px;
+    }
+
+    .game-info h2 {
+        font-size: 18px;
+    }
+
+    .game-wrapper,
+    #game-container {
+        min-height: 400px;
+    }
+}
+
+
+/* ========================================
+   RESPONSIVE — SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card img {
+        height: 170px;
+    }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <title>Subject | Chill Station</title>
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <h2>Chill Station</h2>
+        </div>
+        <div class="header-actions">
+            <div class="streak-indicator" aria-label="Daily activity streak">
+                <span aria-hidden="true">🔥</span>
+                <span><strong id="streak-count">0</strong> day streak</span>
+            </div>
+            <a id="home-btn" href="./main.html">Home</a>
+            <button id="auth-btn" type="button">Log in</button>
+            <div id="user-profile" class="user-profile" hidden>
+                <button id="avatar-btn" class="avatar-btn" type="button" aria-label="Open profile">
+                    <img id="user-avatar" src="./assets/default-avatar.svg" alt="User avatar">
+                </button>
+                <div id="user-menu" class="user-menu" hidden>
+                    <img id="menu-avatar" src="./assets/default-avatar.svg" alt="User avatar">
+                    <h3 id="user-name"></h3>
+                    <p id="user-email"></p>
+                    <h4 class="settings-heading">Settings</h4>
+                    <label class="theme-setting" for="dark-mode-toggle">
+                        <span>Dark mode</span>
+                        <input id="dark-mode-toggle" type="checkbox">
+                    </label>
+                    <button id="logout-btn" type="button">Log out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="subject-page">
+        <h1 id="subject-title">Loading subject...</h1>
+        <section class="subject-content" aria-label="Subject content">
+            <p id="subject-message">Content for this subject will be added here.</p>
+        </section>
+    </main>
+
+    <script type="module" src="./js/subject.js"></script>
+</body>
+
+</html>

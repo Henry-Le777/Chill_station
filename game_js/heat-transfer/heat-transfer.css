@@ -1,0 +1,253 @@
+.heat-transfer-game {
+    width: min(100%, 940px);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: #203047;
+}
+
+.heat-intro,
+.heat-experiment-heading,
+.heat-intensity-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.heat-eyebrow,
+.heat-experiment-kicker {
+    color: #73829a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.heat-intro h2 {
+    margin-top: 5px;
+    font-size: 25px;
+}
+
+.heat-intro p {
+    margin-top: 6px;
+    color: #758198;
+    font-size: 13px;
+}
+
+.heat-live-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #fff4df;
+    color: #a66014;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
+.heat-live-badge span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f29a3e;
+    box-shadow: 0 0 0 4px rgba(242, 154, 62, .16);
+}
+
+.heat-mode-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.heat-mode-button {
+    min-height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px;
+    border: 1px solid #e5ebf2;
+    border-radius: 12px;
+    background: #fff;
+    color: #596a81;
+    font-size: 13px;
+    font-weight: 800;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.heat-mode-button:hover {
+    border-color: #f2b064;
+    transform: translateY(-2px);
+}
+
+.heat-mode-button.is-active {
+    border-color: #ed9a4f;
+    background: #fff5e9;
+    color: #9e571c;
+    box-shadow: 0 4px 12px rgba(230, 146, 64, .12);
+}
+
+.heat-mode-icon {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #f2f5f9;
+    color: #667b91;
+    font-size: 19px;
+}
+
+.heat-mode-button.is-active .heat-mode-icon {
+    background: #ffe4bf;
+    color: #ca722a;
+}
+
+.heat-experiment-card {
+    overflow: hidden;
+    border: 1px solid #e5ebf2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(38, 62, 93, .08);
+}
+
+.heat-experiment-heading {
+    padding: 17px 20px 12px;
+}
+
+.heat-experiment-heading h3 {
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+.heat-intensity-readout {
+    color: #73829a;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.heat-intensity-readout strong {
+    margin-left: 5px;
+    color: #ca722a;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.heat-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.heat-experiment-caption {
+    padding: 13px 20px 17px;
+}
+
+.heat-mode-description {
+    color: #53657d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.heat-mode-example {
+    margin-top: 6px;
+    color: #a66014;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.heat-intensity-control {
+    padding: 14px 18px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.heat-intensity-control > span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #34435a;
+    font-size: 13px;
+}
+
+.heat-intensity-control > span > span {
+    color: #758198;
+    font-size: 11px;
+}
+
+.heat-intensity-control input[type="range"] {
+    width: min(45%, 280px);
+    accent-color: #ed9a4f;
+    cursor: pointer;
+}
+
+.heat-transfer-game button:focus-visible,
+.heat-transfer-game input:focus-visible {
+    outline: 3px solid #36bcd4;
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .heat-transfer-game {
+        gap: 14px;
+    }
+
+    .heat-intro h2 {
+        font-size: 21px;
+    }
+
+    .heat-mode-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .heat-mode-button {
+        min-height: 58px;
+    }
+
+    .heat-experiment-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+        padding: 15px 14px 10px;
+    }
+
+    .heat-experiment-caption {
+        padding: 12px 14px 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .heat-live-badge {
+        padding: 7px 9px;
+        font-size: 9px;
+    }
+
+    .heat-intro p {
+        max-width: 235px;
+    }
+
+    .heat-mode-button {
+        gap: 6px;
+        padding: 8px 5px;
+        font-size: 12px;
+    }
+
+    .heat-intensity-control {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .heat-intensity-control input[type="range"] {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .heat-mode-button {
+        transition: none;
+    }
+}

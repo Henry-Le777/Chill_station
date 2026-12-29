@@ -1,0 +1,236 @@
+.sound-wave-game {
+    width: min(100%, 900px);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #203047;
+}
+
+.wave-intro,
+.wave-footer,
+.wave-control-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.wave-eyebrow,
+.wave-chart-heading,
+.wave-axis-labels {
+    color: #73829a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.wave-intro h2 {
+    margin-top: 5px;
+    font-size: 25px;
+}
+
+.wave-intro p,
+.wave-control-hint,
+.wave-footer p {
+    color: #758198;
+    font-size: 13px;
+}
+
+.wave-intro p {
+    margin-top: 6px;
+}
+
+.wave-live-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: #e8fbf4;
+    color: #16825d;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
+.wave-live-badge span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #25ba85;
+    box-shadow: 0 0 0 4px rgba(37, 186, 133, .14);
+}
+
+.wave-display-card {
+    padding: 18px 20px 14px;
+    border-radius: 16px;
+    background: #11213b;
+    box-shadow: 0 12px 28px rgba(31, 57, 94, .16);
+}
+
+.wave-chart-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #9aabc6;
+}
+
+#wave-readout {
+    color: #d4e7ff;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.wave-canvas {
+    display: block;
+    width: 100%;
+    height: 210px;
+}
+
+.wave-axis-labels {
+    display: flex;
+    justify-content: space-between;
+    color: #8292ad;
+    font-size: 9px;
+}
+
+.wave-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.wave-control {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.wave-control-heading {
+    color: #26374f;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.wave-control-heading > span {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.wave-control-heading output {
+    color: #635be7;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.wave-control-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.amplitude-icon {
+    background: #e7faff;
+    color: #139db5;
+}
+
+.frequency-icon {
+    background: #f0edff;
+    color: #7163de;
+}
+
+.wave-control input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 6px;
+    accent-color: #695fea;
+    cursor: pointer;
+}
+
+.wave-control-hint {
+    font-size: 11px;
+}
+
+.wave-footer {
+    flex-wrap: wrap;
+}
+
+.wave-footer strong {
+    color: #34435a;
+}
+
+.wave-audio-button {
+    padding: 11px 16px;
+    border-radius: 10px;
+    background: #635be7;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+.wave-audio-button:hover {
+    background: #5148d3;
+}
+
+.wave-audio-button span {
+    margin-right: 6px;
+}
+
+.wave-audio-status {
+    min-height: 16px;
+    color: #758198;
+    font-size: 12px;
+}
+
+.sound-wave-game button:focus-visible,
+.sound-wave-game input:focus-visible {
+    outline: 3px solid #36bcd4;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .sound-wave-game {
+        gap: 16px;
+    }
+
+    .wave-intro {
+        align-items: flex-start;
+    }
+
+    .wave-intro h2 {
+        font-size: 21px;
+    }
+
+    .wave-intro p {
+        max-width: 260px;
+        font-size: 12px;
+    }
+
+    .wave-display-card {
+        padding: 15px 14px 12px;
+    }
+
+    .wave-canvas {
+        height: 165px;
+    }
+
+    .wave-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wave-audio-button {
+        transition: none;
+    }
+}

@@ -1,0 +1,53 @@
+
+{
+    "games": [
+        {
+            "id": "density",
+            "name": "Density Simulator",
+            "description": "Experiment with ship cargo, mass and density.",
+            "image": "assets/images/density.svg",
+            "category": "Physics",
+            "enabled": true
+        },
+        {
+            "id": "sound-wave",
+            "name": "Sound Wave Lab",
+            "description": "Explore how amplitude and frequency change a sound wave.",
+            "image": "assets/sound-wave.svg",
+            "category": "Physics",
+            "enabled": true
+        },
+        {
+            "id": "heat-transfer",
+            "name": "Heat Transfer Lab",
+            "description": "Explore conduction, convection, radiation, and evaporation.",
+            "image": "assets/heat-transfer.svg",
+            "category": "Physics",
+            "enabled": true
+        },
+        {
+            "id": "geometry-lab",
+            "name": "Geometry Explorer",
+            "description": "Explore triangle theorems and build your own shapes.",
+            "image": "assets/geometry-lab.svg",
+            "category": "Math",
+            "enabled": true
+        },
+        {
+            "id": "turtle-maze",
+            "name": "Turtle Maze Code",
+            "description": "Program a turtle with visual blocks and escape random mazes.",
+            "image": "assets/turtle-maze.svg",
+            "category": "Coding",
+            "enabled": true
+        },
+        {
+            "id": "ecosystem-keeper",
+            "name": "Ecosystem Keeper",
+            "description": "Balance a habitat through changing seasons and learn how a food web responds.",
+            "image": "assets/ecosystem-keeper.svg",
+            "category": "Science",
+            "enabled": true
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#142b4d"/>
+      <stop offset="1" stop-color="#31527e"/>
+    </linearGradient>
+    <pattern id="tiles" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" fill="none" stroke="#a8c3de" stroke-opacity=".17" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" rx="24" fill="url(#bg)"/>
+  <rect x="62" y="36" width="326" height="286" rx="12" fill="url(#tiles)" stroke="#d1e5f6" stroke-width="5"/>
+  <path d="M170 38v53h54v54h-54v54h108v-54h54v108h-54v53M64 145h106m54-53h54m54 54h54M64 253h106m54 0v67" fill="none" stroke="#d1e5f6" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <rect x="65" y="39" width="49" height="49" rx="8" fill="#b9f4df"/>
+  <rect x="335" y="255" width="49" height="62" rx="8" fill="#ffe29a"/>
+  <g transform="translate(89 63)">
+    <ellipse cy="4" rx="17" ry="20" fill="#3cc18a" stroke="#d4ffed" stroke-width="3"/>
+    <ellipse cy="4" rx="11" ry="14" fill="#238b68"/>
+    <circle cy="-18" r="8" fill="#7be5b6"/>
+    <circle cx="-13" cy="-9" r="5" fill="#7be5b6"/>
+    <circle cx="13" cy="-9" r="5" fill="#7be5b6"/>
+    <path d="M0-30 7-19H-7z" fill="#fff"/>
+  </g>
+  <path d="M416 82h164v45H416zM416 147h164v45H416zM416 212h164v45H416z" rx="10" fill="#f4f7fc" fill-opacity=".12" stroke="#dce9fa" stroke-opacity=".55" stroke-width="2"/>
+  <g fill="#76e2b4">
+    <rect x="432" y="96" width="30" height="17" rx="5"/>
+    <rect x="432" y="161" width="30" height="17" rx="5"/>
+    <rect x="432" y="226" width="30" height="17" rx="5"/>
+  </g>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+    <text x="476" y="112">MOVE</text>
+    <text x="476" y="177">TURN</text>
+    <text x="476" y="242">RUN CODE</text>
+  </g>
+</svg>
